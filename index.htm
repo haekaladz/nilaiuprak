@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Nilai Praktek Siswa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    * {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-up {
+      animation: slideUp 0.4s ease-out;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto" style="background: linear-gradient(135deg, #2d5a87 0%, #1e3a5f 50%, #2d5a87 100%);">
+   <div class="min-h-full w-full p-4 md:p-8"><!-- Header -->
+    <header class="text-center mb-8 slide-up">
+     <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" style="background-color: #06b6d4;">
+      <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+      </svg>
+     </div>
+     <h1 id="page-title" class="text-2xl md:text-3xl font-bold text-white mb-2">Input Nilai Ujian Praktek</h1>
+     <p id="school-name" class="text-cyan-200">MA MAI Purwakarta</p>
+    </header><!-- Main Content -->
+    <div class="max-w-5xl mx-auto"><!-- Form Card -->
+     <div class="rounded-2xl shadow-xl p-6 md:p-8 mb-6 fade-in" style="background-color: #ffffff;">
+      <h2 class="text-lg font-semibold mb-6 flex items-center gap-2" style="color: #1e3a5f;">
+       <svg class="w-5 h-5" style="color: #06b6d4;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+       </svg> Tambah Data Siswa</h2>
+      <form id="student-form" class="space-y-5">
+       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div><label for="nama" class="block text-sm font-medium mb-2" style="color: #1e3a5f;">Nama Siswa *</label> <input type="text" id="nama" required placeholder="Masukkan nama lengkap" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+        </div>
+        <div><label for="kelas" class="block text-sm font-medium mb-2" style="color: #1e3a5f;">Kelas *</label> <select id="kelas" required class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-400 transition-colors text-sm"> <option value="">-- Pilih Kelas --</option> <option value="XII IPA">XII IPA</option> <option value="XII IPS">XII IPS</option> </select>
+        </div>
+        <div><label for="nilai" class="block text-sm font-medium mb-2" style="color: #1e3a5f;">Nilai (0-100) *</label> <input type="number" id="nilai" required min="0" max="100" placeholder="0-100" class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-400 transition-colors text-sm">
+        </div>
+       </div><button type="submit" id="submit-btn" class="w-full py-3 rounded-xl font-semibold text-white transition-all hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2" style="background-color: #06b6d4;">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg><span id="submit-text">Simpan Data</span> </button>
+      </form><!-- Limit Warning -->
+      <div id="limit-warning" class="hidden mt-4 p-3 bg-red-100 border border-red-300 rounded-xl text-red-700 text-sm">
+       ⚠️ Batas maksimal 999 data telah tercapai. Hapus beberapa data untuk menambah yang baru.
+      </div>
+     </div><!-- Statistics -->
+     <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-6">
+      <div class="rounded-xl p-4 text-center" style="background-color: #ffffff;">
+       <p class="text-3xl font-bold" style="color: #06b6d4;" id="total-siswa">0</p>
+       <p class="text-sm text-gray-500 mt-1">Total Siswa</p>
+      </div>
+      <div class="rounded-xl p-4 text-center" style="background-color: #ffffff;">
+       <p class="text-3xl font-bold" style="color: #0891b2;" id="ipa-count">0</p>
+       <p class="text-sm text-gray-500 mt-1">XII IPA</p>
+      </div>
+      <div class="rounded-xl p-4 text-center" style="background-color: #ffffff;">
+       <p class="text-3xl font-bold" style="color: #0891b2;" id="ips-count">0</p>
+       <p class="text-sm text-gray-500 mt-1">XII IPS</p>
+      </div>
+     </div><!-- Data Table -->
+     <div class="rounded-2xl shadow-xl overflow-hidden" style="background-color: #ffffff;">
+      <div class="p-4 md:p-6 border-b border-gray-100 flex items-center justify-between" style="background-color: #f0f9fb;">
+       <h2 class="font-semibold flex items-center gap-2" style="color: #1e3a5f;">
+        <svg class="w-5 h-5" style="color: #06b6d4;" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg> Daftar Nilai Siswa</h2><span id="data-count" class="text-sm font-medium px-3 py-1 rounded-full" style="background-color: #d1fae5; color: #065f46;">0 data</span>
+      </div>
+      <div class="overflow-x-auto">
+       <table class="w-full">
+        <thead style="background-color: #1e3a5f;">
+         <tr class="text-white text-sm">
+          <th class="px-4 py-4 text-left font-medium">No</th>
+          <th class="px-4 py-4 text-left font-medium">Nama</th>
+          <th class="px-4 py-4 text-center font-medium">Kelas</th>
+          <th class="px-4 py-4 text-center font-medium">Nilai</th>
+          <th class="px-4 py-4 text-center font-medium">Aksi</th>
+         </tr>
+        </thead>
+        <tbody id="student-table">
+         <tr id="empty-state">
+          <td colspan="5" class="px-4 py-12 text-center text-gray-400">
+           <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+           </svg> Belum ada data siswa.<br>
+           Tambahkan data siswa melalui form di atas.</td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </div><!-- Footer -->
+     <footer class="text-center mt-8 text-cyan-200 text-sm">
+      <p>© 2026 Sistem Input Nilai Praktek</p>
+     </footer>
+    </div>
+   </div>
+  </div><!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(0,0,0,0.5);">
+   <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+    <div class="text-center">
+     <div class="w-12 h-12 rounded-full bg-red-100 mx-auto mb-4 flex items-center justify-center">
+      <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+      </svg>
+     </div>
+     <h3 class="text-lg font-semibold text-gray-800 mb-2">Hapus Data Siswa?</h3>
+     <p class="text-gray-500 text-sm mb-6" id="delete-student-name">Data yang dihapus tidak dapat dikembalikan.</p>
+     <div class="flex gap-3"><button id="cancel-delete" class="flex-1 py-2.5 rounded-xl border-2 border-gray-200 font-medium text-gray-600 hover:bg-gray-50 transition-colors"> Batal </button> <button id="confirm-delete" class="flex-1 py-2.5 rounded-xl bg-red-500 font-medium text-white hover:bg-red-600 transition-colors"> Hapus </button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      page_title: 'Input Nilai Ujian Praktek',
+      school_name: 'SMA Negeri 1 Contoh'
+    };
+
+    let studentsData = [];
+    let studentToDelete = null;
+    let isLoading = false;
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const title = config.page_title || defaultConfig.page_title;
+          const school = config.school_name || defaultConfig.school_name;
+          
+          document.getElementById('page-title').textContent = title;
+          document.getElementById('school-name').textContent = school;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['page_title', config.page_title || defaultConfig.page_title],
+          ['school_name', config.school_name || defaultConfig.school_name]
+        ])
+      });
+    }
+
+    // Data Handler for Data SDK
+    const dataHandler = {
+      onDataChanged(data) {
+        studentsData = data;
+        renderStudents(data);
+        updateStatistics(data);
+        
+        // Show/hide limit warning
+        const limitWarning = document.getElementById('limit-warning');
+        if (data.length >= 999) {
+          limitWarning.classList.remove('hidden');
+        } else {
+          limitWarning.classList.add('hidden');
+        }
+      }
+    };
+
+    // Initialize Data SDK
+    async function initApp() {
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    // Render students table
+    function renderStudents(data) {
+      const tbody = document.getElementById('student-table');
+      const emptyState = document.getElementById('empty-state');
+      
+      // Keep existing rows map for efficient updates
+      const existingRows = new Map();
+      tbody.querySelectorAll('tr[data-id]').forEach(row => {
+        existingRows.set(row.dataset.id, row);
+      });
+
+      if (data.length === 0) {
+        // Clear all data rows
+        existingRows.forEach(row => row.remove());
+        if (!document.getElementById('empty-state')) {
+          tbody.innerHTML = `
+            <tr id="empty-state">
+              <td colspan="5" class="px-4 py-12 text-center text-gray-400">
+                <svg class="w-12 h-12 mx-auto mb-3 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+                </svg>
+                Belum ada data siswa.<br>Tambahkan data siswa melalui form di atas.
+              </td>
+            </tr>
+          `;
+        }
+        return;
+      }
+
+      // Remove empty state if exists
+      if (emptyState) {
+        emptyState.remove();
+      }
+
+      // Sort by created_at (newest first)
+      const sortedData = [...data].sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+      sortedData.forEach((student, index) => {
+        const kelasColor = student.kelas === 'XII IPA' ? '#0891b2' : '#0e7490';
+
+        if (existingRows.has(student.__backendId)) {
+          // Update existing row
+          const row = existingRows.get(student.__backendId);
+          row.querySelector('.row-number').textContent = index + 1;
+          row.querySelector('.row-nama').textContent = student.nama;
+          row.querySelector('.row-kelas').textContent = student.kelas;
+          row.querySelector('.row-nilai').textContent = student.nilai_praktek;
+          existingRows.delete(student.__backendId);
+        } else {
+          // Create new row
+          const row = document.createElement('tr');
+          row.dataset.id = student.__backendId;
+          row.className = 'border-b border-gray-100 hover:bg-gray-50 transition-colors fade-in';
+          row.innerHTML = `
+            <td class="px-4 py-4 text-sm font-medium row-number">${index + 1}</td>
+            <td class="px-4 py-4">
+              <div class="font-medium text-gray-800 row-nama">${escapeHtml(student.nama)}</div>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold text-white row-kelas" style="background-color: ${kelasColor};">${escapeHtml(student.kelas)}</span>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <span class="row-nilai text-lg font-bold" style="color: #06b6d4;">${student.nilai_praktek}</span>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <button onclick="showDeleteModal('${student.__backendId}', '${escapeHtml(student.nama)}')" 
+                class="p-2 rounded-lg text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+            </td>
+          `;
+          tbody.appendChild(row);
+        }
+      });
+
+      // Remove rows that no longer exist
+      existingRows.forEach(row => row.remove());
+
+      // Update data count
+      document.getElementById('data-count').textContent = data.length + ' ' + (data.length === 1 ? 'data' : 'data');
+    }
+
+    // Update statistics
+    function updateStatistics(data) {
+      const total = data.length;
+      const ipaCount = data.filter(s => s.kelas === 'XII IPA').length;
+      const ipsCount = data.filter(s => s.kelas === 'XII IPS').length;
+
+      document.getElementById('total-siswa').textContent = total;
+      document.getElementById('ipa-count').textContent = ipaCount;
+      document.getElementById('ips-count').textContent = ipsCount;
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Show delete modal
+    function showDeleteModal(id, nama) {
+      studentToDelete = studentsData.find(s => s.__backendId === id);
+      document.getElementById('delete-student-name').textContent = `Hapus data "${nama}"?`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+      document.getElementById('delete-modal').classList.add('flex');
+    }
+
+    // Hide delete modal
+    function hideDeleteModal() {
+      studentToDelete = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+      document.getElementById('delete-modal').classList.remove('flex');
+    }
+
+    // Form submission
+    document.getElementById('student-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (isLoading) return;
+      
+      // Check limit
+      if (studentsData.length >= 999) {
+        return;
+      }
+
+      const nama = document.getElementById('nama').value.trim();
+      const kelas = document.getElementById('kelas').value.trim();
+      const nilai = parseInt(document.getElementById('nilai').value);
+
+      if (!nama || !kelas || isNaN(nilai)) return;
+
+      isLoading = true;
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      submitBtn.disabled = true;
+      submitText.textContent = 'Menyimpan...';
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create({
+          nama,
+          kelas,
+          nilai_praktek: nilai,
+          created_at: new Date().toISOString()
+        });
+
+        if (!result.isOk) {
+          console.error('Failed to save student data');
+        }
+      }
+
+      // Reset form
+      document.getElementById('student-form').reset();
+      isLoading = false;
+      submitBtn.disabled = false;
+      submitText.textContent = 'Simpan Data';
+    });
+
+    // Delete confirmation
+    document.getElementById('confirm-delete').addEventListener('click', async () => {
+      if (!studentToDelete || isLoading) return;
+
+      isLoading = true;
+      const confirmBtn = document.getElementById('confirm-delete');
+      confirmBtn.textContent = 'Menghapus...';
+      confirmBtn.disabled = true;
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(studentToDelete);
+        if (!result.isOk) {
+          console.error('Failed to delete student');
+        }
+      }
+
+      isLoading = false;
+      confirmBtn.textContent = 'Hapus';
+      confirmBtn.disabled = false;
+      hideDeleteModal();
+    });
+
+    // Cancel delete
+    document.getElementById('cancel-delete').addEventListener('click', hideDeleteModal);
+
+    // Close modal on backdrop click
+    document.getElementById('delete-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'delete-modal') {
+        hideDeleteModal();
+      }
+    });
+
+    // Initialize app
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cbb6c7386e2f8ee',t:'MTc3MDcyNDU5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
